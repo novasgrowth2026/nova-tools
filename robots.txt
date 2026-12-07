@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://novasgrowth2026.github.io/nova-tools/sitemap.xml
