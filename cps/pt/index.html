@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste de CPS – Teste de cliques por segundo (1, 5, 10 s) com seu recorde</title><meta name="description" content="Teste grátis de cliques por segundo para gamers. Escolha 1, 5 ou 10 segundos, veja seu CPS ao vivo e salve seu recorde por modo no seu aparelho. Sem cadastro."><link rel="canonical" href="https://novasgrowth2026.github.io/nova-tools/cps/pt/"><link rel="alternate" hreflang="en" href="https://novasgrowth2026.github.io/nova-tools/cps/"><link rel="alternate" hreflang="es" href="https://novasgrowth2026.github.io/nova-tools/cps/es/"><link rel="alternate" hreflang="pt-BR" href="https://novasgrowth2026.github.io/nova-tools/cps/pt/"><link rel="alternate" hreflang="x-default" href="https://novasgrowth2026.github.io/nova-tools/cps/">
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0d1117;color:#e6edf3}main{max-width:640px;margin:auto;padding:20px}a{color:#58a6ff}
+#pad{height:280px;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;cursor:pointer;user-select:none;background:#1f6feb;touch-action:manipulation}
+.modes{display:flex;gap:8px;margin:12px 0}.modes button{flex:1;padding:10px;border-radius:10px;border:1px solid #30363d;background:#161b22;color:#e6edf3;font-weight:700;cursor:pointer}.modes button.on{background:#238636;border-color:#238636}
+.stat{display:flex;gap:12px;margin-top:14px}.stat div{flex:1;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:12px}.big{font-size:26px;font-weight:700;color:#58a6ff}small{color:#8b949e}</style></head>
+<body><main><p><small><a href="https://novasgrowth2026.github.io/nova-tools/cps/">English</a> · <a href="https://novasgrowth2026.github.io/nova-tools/cps/es/">Español</a> · <a href="https://novasgrowth2026.github.io/nova-tools/cps/pt/">Português</a></small></p><h1>Teste de CPS (cliques por segundo)</h1>
+<div class="modes"><button data-s="1">1 s</button><button data-s="5" class="on">5 s</button><button data-s="10">10 s</button></div>
+<div id="pad">Clique ou toque aqui para começar</div>
+<div class="stat"><div>Cliques por segundo<div class="big" id="cps">–</div></div><div>Cliques<div class="big" id="n">0</div></div><div>Seu recorde (este modo)<div class="big" id="best">–</div></div></div>
+<p><small>Seus resultados ficam no seu aparelho. Dica: mantenha o pulso relaxado; jitter ou butterfly click podem aumentar a pontuação, mas não são permitidos em todos os servidores.</small></p>
+<p><small>Nova Game OS · Mais ferramentas: <a href="https://novasgrowth2026.github.io/nova-tools/sensitivity/pt/">Conversor de sensibilidade</a> · <a href="https://novasgrowth2026.github.io/nova-tools/reaction/pt/">Teste de tempo de reação</a></small></p></main>
+<script>
+const T={"start": "Clique ou toque aqui para começar", "go": "Continue clicando!", "done": "CPS – clique para tentar de novo"};
+let S=5,st='idle',n=0,t0=0,tm=null;const pad=document.getElementById('pad');
+const key=()=> 'nova_cps_best_'+S;
+function gb(){try{return +localStorage.getItem(key())||0}catch(e){return 0}}
+function sb(v){try{localStorage.setItem(key(),v)}catch(e){}}
+function sh(){const b=gb();document.getElementById('best').textContent=b?b.toFixed(1):'–';}
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{if(st==='run')return;document.querySelectorAll('.modes button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S=+b.dataset.s;st='idle';n=0;pad.textContent=T.start;document.getElementById('cps').textContent='–';document.getElementById('n').textContent=0;sh();});
+function tick(){const el=(performance.now()-t0)/1000;if(el>=S){end();return;}document.getElementById('cps').textContent=(n/Math.max(el,0.05)).toFixed(1);pad.textContent=T.go+' '+(S-el).toFixed(1)+' s';tm=requestAnimationFrame(tick);}
+function end(){st='done';cancelAnimationFrame(tm);const c=n/S;document.getElementById('cps').textContent=c.toFixed(1);if(c>gb())sb(c);sh();pad.style.background='#1f6feb';pad.textContent=c.toFixed(1)+' '+T.done;setTimeout(()=>{if(st==='done')st='ready'},700);}
+pad.addEventListener('pointerdown',e=>{e.preventDefault();
+ if(st==='idle'||st==='ready'){st='run';n=1;t0=performance.now();pad.style.background='#238636';document.getElementById('n').textContent=n;tm=requestAnimationFrame(tick);}
+ else if(st==='run'){n++;document.getElementById('n').textContent=n;}
+});sh();
+</script></body></html>
