@@ -1,4 +1,4 @@
-name: Daily sales-link check
+name: Daily check (tools online + latest Nova Growth uploads)
 on:
   schedule:
     - cron: "17 5 * * *"
@@ -7,14 +7,14 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Check public product pages
+      - name: Tools online
         run: |
-          fail=0
-          while read -r url; do
-            [ -z "$url" ] && continue
-            code=$(curl -s -o /dev/null -w "%{http_code}" -L "$url")
-            echo "$code $url"
-            [ "$code" != "200" ] && fail=1
-          done < links.txt
-          exit $fail
+          for url in https://novasgrowth2026.github.io/nova-tools/ https://novasgrowth2026.github.io/nova-tools/sensitivity/; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L "$url"); echo "$code $url"; [ "$code" = "200" ] || exit 1
+          done
+      - name: Latest Nova Growth uploads (public YouTube feed)
+        run: |
+          curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=UCAzZmD230PErOHCy5EkzR1Q" -o feed.xml
+          echo "Entries: $(grep -c '<entry>' feed.xml)"
+          grep -o '<title>[^<]*</title>\|<published>[^<]*</published>' feed.xml | sed 's/<[^>]*>//g' | head -12
+          test "$(grep -c '<entry>' feed.xml)" -gt 0
