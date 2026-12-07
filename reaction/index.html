@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reaction Time Test – free, mobile-friendly, with your personal best</title><meta name="description" content="Free reaction time test for gamers. Click or tap when the screen turns green. 5 tries, average and personal best saved on your device. No sign-up."><link rel="alternate" hreflang="en" href="https://novasgrowth2026.github.io/nova-tools/reaction/"><link rel="alternate" hreflang="es" href="https://novasgrowth2026.github.io/nova-tools/reaction/es/"><link rel="alternate" hreflang="pt-BR" href="https://novasgrowth2026.github.io/nova-tools/reaction/pt/"><link rel="alternate" hreflang="x-default" href="https://novasgrowth2026.github.io/nova-tools/reaction/">
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0d1117;color:#e6edf3}main{max-width:640px;margin:auto;padding:20px}a{color:#58a6ff}
+#pad{height:300px;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;cursor:pointer;user-select:none;background:#1f6feb;touch-action:manipulation}
+.stat{display:flex;gap:12px;margin-top:14px}.stat div{flex:1;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:12px}.big{font-size:26px;font-weight:700;color:#58a6ff}small{color:#8b949e}</style></head>
+<body><main><p><small><a href="https://novasgrowth2026.github.io/nova-tools/reaction/">English</a> · <a href="https://novasgrowth2026.github.io/nova-tools/reaction/es/">Español</a> · <a href="https://novasgrowth2026.github.io/nova-tools/reaction/pt/">Português</a></small></p><h1>Reaction Time Test</h1>
+<div id="pad">Tap or click to start</div>
+<div class="stat"><div>Average of 5<div class="big" id="avg">–</div></div><div>Your personal best<div class="big" id="best">–</div></div></div>
+<p id="tries"><small></small></p>
+<p><small>Your results stay on your own device. Typical human reaction time to a visual signal is roughly 200–300 ms; screen, mouse and browser add some delay.</small></p>
+<p><small>Made by Nova Game OS · <a href="https://novasgrowth2026.github.io/nova-tools/sensitivity/">Sensitivity converter</a></small></p></main>
+<script>
+const T={start:'Tap or click to start',wait:'Wait for green…',now:'TAP!',early:'Too early! Tap to try again.',res:'ms – tap for the next try',again:'Tap to start a new round'};
+const pad=document.getElementById('pad');let st='idle',t0=0,tm=null,res=[];
+function best(){try{return +localStorage.getItem('nova_rt_best')||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem('nova_rt_best',v)}catch(e){}}
+function show(){const b=best();document.getElementById('best').textContent=b?b+' ms':'–';document.getElementById('tries').innerHTML='<small>'+res.map(x=>x+' ms').join(' · ')+'</small>';}
+function go(){st='wait';pad.style.background='#b62324';pad.textContent=T.wait;tm=setTimeout(()=>{st='now';pad.style.background='#238636';pad.textContent=T.now;t0=performance.now();},1500+Math.random()*2500);}
+pad.addEventListener('pointerdown',()=>{
+ if(st==='idle'||st==='done'){if(st==='done'){res=[];document.getElementById('avg').textContent='–';}go();}
+ else if(st==='wait'){clearTimeout(tm);st='idle';pad.style.background='#9e6a03';pad.textContent=T.early;}
+ else if(st==='now'){const r=Math.round(performance.now()-t0);res.push(r);show();
+  if(res.length>=5){const a=Math.round(res.reduce((x,y)=>x+y)/res.length);document.getElementById('avg').textContent=a+' ms';const b=best();if(!b||a<b)setBest(a);show();st='done';pad.style.background='#1f6feb';pad.textContent=a+' ms · '+T.again;}
+  else{st='idle';pad.style.background='#1f6feb';pad.textContent=r+' '+T.res;}}
+});show();
+</script></body></html>
