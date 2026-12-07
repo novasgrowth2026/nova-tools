@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convertidor de sensibilidad y calculadora de eDPI (CS2, Valorant, Apex, Overwatch 2, CoD)</title><link rel="alternate" hreflang="es" href="https://novasgrowth2026.github.io/nova-tools/sensitivity/"><link rel="alternate" hreflang="es" href="https://novasgrowth2026.github.io/nova-tools/sensitivity/es/"><link rel="alternate" hreflang="pt-BR" href="https://novasgrowth2026.github.io/nova-tools/sensitivity/pt/"><link rel="alternate" hreflang="x-default" href="https://novasgrowth2026.github.io/nova-tools/sensitivity/">
+<meta name="description" content="Convertidor gratuito de sensibilidad del ratón entre CS2, Valorant, Apex Legends, Overwatch 2 y Call of Duty, con eDPI y cm/360. Sin registro, funciona en el móvil.">
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0d1117;color:#e6edf3}main{max-width:640px;margin:auto;padding:20px}
+h1{font-size:22px}label{display:block;margin:12px 0 4px;color:#9da7b3}select,input{width:100%;padding:10px;font-size:16px;border-radius:8px;border:1px solid #30363d;background:#161b22;color:#e6edf3}
+.out{margin-top:18px;padding:14px;border-radius:10px;background:#161b22;border:1px solid #30363d}.big{font-size:28px;font-weight:700;color:#58a6ff}small{color:#8b949e}</style></head><body><main><p><small><a style="color:#58a6ff" href="https://novasgrowth2026.github.io/nova-tools/sensitivity/">English</a> · <a style="color:#58a6ff" href="https://novasgrowth2026.github.io/nova-tools/sensitivity/es/">Español</a> · <a style="color:#58a6ff" href="https://novasgrowth2026.github.io/nova-tools/sensitivity/pt/">Português</a></small></p>
+<h1>Convertidor de sensibilidad y calculadora de eDPI</h1>
+<p><small>Convierte tu sensibilidad entre juegos para que la puntería se sienta igual (los mismos cm por giro de 360°). Gratis, sin registro.</small></p>
+<label>Juego de origen</label><select id="from"></select>
+<label>Tu sensibilidad en ese juego</label><input id="sens" type="number" step="0.001" value="1.5">
+<label>DPI del ratón</label><input id="dpi" type="number" step="50" value="800">
+<label>Juego de destino</label><select id="to"></select>
+<div class="out"><div>Sensibilidad convertida</div><div class="big" id="res">–</div>
+<div id="extra"></div></div>
+<p><small>Fórmula: mismos cm/360 = 360 ÷ (yaw × sensibilidad × DPI) × 2,54. Valores de yaw: CS2 / Apex 0,022, Valorant 0,07, Overwatch 2 / Call of Duty 0,0066 (sin apuntar, ajustes por defecto). Sin afiliación con ningún editor; los nombres de los juegos son marcas de sus propietarios.</small></p>
+<p><small>Hecho por Nova Game OS · <a style="color:#58a6ff" href="https://github.com/novasgrowth2026/nova-tools">source</a></small></p>
+</main><script>
+const G={"Counter-Strike 2":0.022,"Apex Legends":0.022,"Valorant":0.07,"Overwatch 2":0.0066,"Call of Duty (MW / Warzone)":0.0066};
+const f=document.getElementById('from'),t=document.getElementById('to');
+for(const k in G){f.add(new Option(k,k));t.add(new Option(k,k));}t.selectedIndex=2;
+function calc(){const s=+sens.value,d=+dpi.value,a=G[f.value],b=G[t.value];if(!(s>0&&d>0)){res.textContent='–';return;}
+const out=s*a/b,cm=360/(a*s*d)*2.54;res.textContent=out.toFixed(3);
+extra.innerHTML=`eDPI en ${f.value}: <b>${(s*d).toFixed(0)}</b> · eDPI en ${t.value}: <b>${(out*d).toFixed(0)}</b><br>cm por 360°: <b>${cm.toFixed(1)} cm</b> (${(cm/2.54).toFixed(1)} inch)`;}
+[f,t,sens,dpi].forEach(e=>e.addEventListener('input',calc));calc();
+</script></body></html>
