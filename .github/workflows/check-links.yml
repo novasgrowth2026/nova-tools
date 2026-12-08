@@ -3,18 +3,40 @@ on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - name: Tools online
         run: |
-          for url in https://novasgrowth2026.github.io/nova-tools/ https://novasgrowth2026.github.io/nova-tools/sensitivity/; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" -L "$url"); echo "$code $url"; [ "$code" = "200" ] || exit 1
+          fail=0
+          for p in "" sensitivity/ sensitivity/es/ sensitivity/pt/ reaction/ reaction/es/ reaction/pt/ cps/ cps/es/ cps/pt/ sitemap.xml; do
+            url="https://novasgrowth2026.github.io/nova-tools/$p"
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L --retry 2 "$url"); echo "$(date -u +%FT%TZ) $code $url" | tee -a check.log
+            [ "$code" = "200" ] || fail=1
           done
+          exit $fail
       - name: Latest Nova Growth uploads (public YouTube feed)
         run: |
-          curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=UCAzZmD230PErOHCy5EkzR1Q" -o feed.xml
-          echo "Entries: $(grep -c '<entry>' feed.xml)"
+          curl -s --retry 2 "https://www.youtube.com/feeds/videos.xml?channel_id=UCAzZmD230PErOHCy5EkzR1Q" -o feed.xml
+          n=$(grep -c '<entry>' feed.xml || true); echo "Entries: $n" | tee -a check.log
           grep -o '<title>[^<]*</title>\|<published>[^<]*</published>' feed.xml | sed 's/<[^>]*>//g' | head -12
-          test "$(grep -c '<entry>' feed.xml)" -gt 0
+          test "$n" -gt 0
+      - name: Save log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-log
+          path: check.log
+          retention-days: 30
+      - name: Open issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Daily check failed $(date -u +%F)" \
+            --body "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID — see the check-log artifact for which URL failed."
