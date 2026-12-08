@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crosshair Studio – Valorant crosshair code generator + CS2 crosshair commands</title><meta name="description" content="Free Valorant crosshair code generator with live preview, import any code, 10 pro crosshairs and shareable links. Also builds CS2 crosshair console commands. No sign-up."><link rel="canonical" href="https://novasgrowth2026.github.io/nova-tools/crosshair/"><link rel="alternate" hreflang="en" href="https://novasgrowth2026.github.io/nova-tools/crosshair/"><link rel="alternate" hreflang="es" href="https://novasgrowth2026.github.io/nova-tools/crosshair/es/"><link rel="alternate" hreflang="pt-BR" href="https://novasgrowth2026.github.io/nova-tools/crosshair/pt/"><link rel="alternate" hreflang="x-default" href="https://novasgrowth2026.github.io/nova-tools/crosshair/">
+<style>body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#0d1117;color:#e6edf3}main{max-width:900px;margin:auto;padding:18px}a{color:#58a6ff}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.g{grid-template-columns:1fr}}
+canvas{width:100%;max-width:420px;border-radius:12px;border:1px solid #30363d}#f label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid #21262d}
+input[type=range]{flex:1}output{width:40px;text-align:right;color:#8b949e}textarea,input[type=text]{width:100%;box-sizing:border-box;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:8px;font:13px monospace}
+button{background:#238636;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}table{width:100%;border-collapse:collapse;font-size:13px}td{border-bottom:1px solid #21262d;padding:4px}code{word-break:break-all;color:#8b949e}small{color:#8b949e}.box{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:12px;margin-top:14px}</style></head>
+<body><main><p><small><a href="https://novasgrowth2026.github.io/nova-tools/crosshair/">English</a> · <a href="https://novasgrowth2026.github.io/nova-tools/crosshair/es/">Español</a> · <a href="https://novasgrowth2026.github.io/nova-tools/crosshair/pt/">Português</a></small></p><h1>Crosshair Studio</h1><p>Build a Valorant crosshair, copy the code, share the link. CS2 commands included.</p>
+<div class="g"><div><canvas id="cv" width="420" height="300"></canvas>
+<p><label>Your Valorant crosshair code<textarea id="code" rows="2" readonly></textarea></label><button id="cpy">Copy code</button><button id="shr">Copy share link</button></p>
+<p><small>How to import in Valorant: Settings → Crosshair → Primary → Import profile code → paste.</small></p>
+<p><input type="text" id="ic" placeholder="Paste a Valorant code to import"><button id="imp">Import</button></p></div>
+<div><div id="f"></div><p id="hexw"><label>HEX <input type="color" id="hex" value="#ffffff"></label></p></div></div>
+<div class="box"><h2>Pro crosshairs</h2><table><tr><td>TenZ</td><td><code>0;s;1;P;c;5;h;0;m;1;0l;4;0o;2;0a;1;0f;0;1b;0;S;c;4;o;1</code></td><td><button data-code="0;s;1;P;c;5;h;0;m;1;0l;4;0o;2;0a;1;0f;0;1b;0;S;c;4;o;1">Use</button></td><td><small>source: allthings.how</small></td></tr><tr><td>aspas</td><td><code>0;P;c;5;o;1;d;1;z;3;f;0;0b;0;1b;0</code></td><td><button data-code="0;P;c;5;o;1;d;1;z;3;f;0;0b;0;1b;0">Use</button></td><td><small>source: oneesports.gg</small></td></tr><tr><td>nAts</td><td><code>0;P;c;1;o;1.000;0a;1.000;0l;2;0t;1;0o;2;0f;0;1b;0</code></td><td><button data-code="0;P;c;1;o;1.000;0a;1.000;0l;2;0t;1;0o;2;0f;0;1b;0">Use</button></td><td><small>source: prosettings.net</small></td></tr><tr><td>Chronicle</td><td><code>0;P;c;7;o;1;f;0;0t;1;0l;3;0v;3;0g;1;0o;2;0a;1;0f;0;1b;0</code></td><td><button data-code="0;P;c;7;o;1;f;0;0t;1;0l;3;0v;3;0g;1;0o;2;0a;1;0f;0;1b;0">Use</button></td><td><small>source: prosettings.net</small></td></tr><tr><td>Leo</td><td><code>0;P;h;0;0l;3;0o;0;0a;1;0f;0;1b;0</code></td><td><button data-code="0;P;h;0;0l;3;0o;0;0a;1;0f;0;1b;0">Use</button></td><td><small>source: prosettings.net</small></td></tr><tr><td>Boaster</td><td><code>0;s;1;P;c;1;o;1;d;1;0l;0;0o;2;0a;1;0f;0;1t;0;1l;0;1o;0;1a;0;S;c;1;o;1</code></td><td><button data-code="0;s;1;P;c;1;o;1;d;1;0l;0;0o;2;0a;1;0f;0;1t;0;1l;0;1o;0;1a;0;S;c;1;o;1">Use</button></td><td><small>source: prosettings.net</small></td></tr><tr><td>Zekken</td><td><code>0;P;c;1;o;1;d;1;0b;0;1b;0</code></td><td><button data-code="0;P;c;1;o;1;d;1;0b;0;1b;0">Use</button></td><td><small>source: beebom.com</small></td></tr><tr><td>Demon1</td><td><code>0;P;c;5;h;0;f;0;0l;2;0o;2;0a;1;0f;0;1b;0</code></td><td><button data-code="0;P;c;5;h;0;f;0;0l;2;0o;2;0a;1;0f;0;1b;0">Use</button></td><td><small>source: beebom.com</small></td></tr><tr><td>cauanzin</td><td><code>0;P;h;0;0l;3;0o;2;0a;1;0f;0;1b;0</code></td><td><button data-code="0;P;h;0;0l;3;0o;2;0a;1;0f;0;1b;0">Use</button></td><td><small>source: dexerto.com</small></td></tr><tr><td>Redgar</td><td><code>0;P;c;1;h;0;0t;1;0l;4;0o;0;0a;1;0f;0;1b;0</code></td><td><button data-code="0;P;c;1;h;0;0t;1;0l;4;0o;0;0a;1;0f;0;1b;0">Use</button></td><td><small>source: dexerto.com</small></td></tr></table><p><small>Pro codes as published by esports media (checked 8 Dec 2026); players change crosshairs often.</small></p></div>
+<div class="box"><h2>CS2 crosshair (console commands)</h2><p><small>Paste into the CS2 developer console. Preview is approximate.</small></p>
+<label>Size <input type="range" id="cs_s" min="0" max="10" step="0.5" value="2"></label> <label>Thickness <input type="range" id="cs_t" min="0" max="5" step="0.5" value="1"></label> <label>Gap <input type="range" id="cs_g" min="-5" max="5" step="0.5" value="-2"></label> <label><input type="checkbox" id="cs_d"> Center dot</label> <label><input type="checkbox" id="cs_o" checked> Outlines</label>
+<textarea id="cs_out" rows="3" readonly></textarea><button id="cs_c">Copy code</button></div>
+<p><small>Nova Game OS · More tools: <a href="https://novasgrowth2026.github.io/nova-tools/sensitivity/">Sensitivity converter</a> · <a href="https://novasgrowth2026.github.io/nova-tools/cps/">CPS test</a> · <a href="https://novasgrowth2026.github.io/nova-tools/reaction/">Reaction time test</a></small></p>
+<p><small>Not affiliated with Riot Games or Valve. VALORANT and Counter-Strike are trademarks of their owners.</small></p></main>
+<script>const LBL={"c": "Color", "h": "Outlines", "t": "Outline thickness", "o": "Outline opacity", "d": "Center dot", "z": "Dot thickness", "0b": "Inner lines: On", "0l": "Inner lines – Length", "0t": "Inner lines – Thickness", "0o": "Inner lines – Offset", "0a": "Inner lines – Opacity", "1b": "Outer lines: On", "1l": "Outer lines – Length", "1t": "Outer lines – Thickness", "1o": "Outer lines – Offset", "1a": "Outer lines – Opacity"};const COLS=["White", "Green", "Yellow-green", "Green-yellow", "Yellow", "Cyan", "Pink", "Red", "Custom"];const TX={"copied": "Copied!"};
+const HEX=['FFFFFF','00FF00','7FFF00','DFFF00','FFFF00','00FFFF','FF00FF','FF0000'];
+const D={c:0,u:'FFFFFFFF',h:1,t:1,o:0.5,d:0,z:2,a:1,'0b':1,'0t':2,'0l':6,'0o':3,'0a':0.8,'1b':1,'1t':2,'1l':2,'1o':10,'1a':0.35};
+let S=Object.assign({},D,{X:{'0f':'0'}});
+const $=id=>document.getElementById(id);
+const FIELDS=[['c','sel'],['h','chk'],['t','n',1,6,1],['o','n',0,1,0.05],['d','chk'],['z','n',1,6,1],['0b','chk'],['0l','n',0,20,1],['0t','n',0,10,1],['0o','n',0,20,1],['0a','n',0,1,0.05],['1b','chk'],['1l','n',0,10,1],['1t','n',0,10,1],['1o','n',0,40,1],['1a','n',0,1,0.05]];
+function parse(code){const s=Object.assign({},D);s.X={};const p=code.trim().split(';');let i=0,sec='';
+ if(p[0]==='0')i=1;
+ for(;i<p.length;i++){const k=p[i];if(k==='P'||k==='A'||k==='S'){sec=k;continue;}
+  const v=p[i+1];i++;if(sec!=='P')continue;if(v===undefined)break;
+  if(k==='u')s.u=v.toUpperCase();else if(k in D)s[k]=parseFloat(v);else s.X[k]=v;}
+ return s;}
+function fmt(x){return (Math.round(x*1000)/1000).toString();}
+function build(s){const parts=['0','P'];
+ const order=['c','u','h','t','o','d','z','a','0b','0t','0l','0o','0a','1b','1t','1l','1o','1a'];
+ for(const k of order){if(k==='u'){if(s.c===8)parts.push('u',s.u);continue;}
+  if(s[k]!==D[k])parts.push(k,fmt(s[k]));}
+ for(const k in (s.X||{}))parts.push(k,s.X[k]); return parts.join(';');}
+function col(s){const h=s.c===8?s.u.slice(0,6):HEX[s.c]||'FFFFFF';return '#'+h;}
+function draw(){const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height,cx=W/2,cy=H/2,K=3;
+ g.fillStyle='#55606b';g.fillRect(0,0,W,H);g.fillStyle='#7d8a96';g.fillRect(0,H*0.62,W,H);
+ const c=col(S);
+ function rect(x,y,w,h,a){if(w<=0||h<=0)return;if(S.h){g.globalAlpha=S.o;g.fillStyle='#000';const t=S.t*K;g.fillRect(x-t,y-t,w+2*t,h+2*t);}g.globalAlpha=a;g.fillStyle=c;g.fillRect(x,y,w,h);g.globalAlpha=1;}
+ function lines(pre){if(!S[pre+'b'])return;const L=S[pre+'l']*K,T=Math.max(S[pre+'t'],0)*K,O=S[pre+'o']*K,A=S[pre+'a'];if(!T||!L)return;
+  rect(cx-T/2,cy-O-L,T,L,A);rect(cx-T/2,cy+O,T,L,A);rect(cx-O-L,cy-T/2,L,T,A);rect(cx+O,cy-T/2,L,T,A);}
+ lines('0');lines('1');if(S.d){const z=S.z*K;rect(cx-z/2,cy-z/2,z,z,S.a);}
+ const code=build(S);$('code').value=code;try{history.replaceState(null,'','#v='+encodeURIComponent(code));}catch(e){}}
+function ui(){const f=$('f');f.innerHTML='';for(const [k,ty,mi,ma,st] of FIELDS){const lab=document.createElement('label');lab.textContent=LBL[k]+' ';let el;
+ if(ty==='sel'){el=document.createElement('select');COLS.forEach((n,i)=>el.add(new Option(n,i)));el.value=S.c;el.onchange=()=>{S.c=+el.value;$('hexw').style.display=S.c===8?'':'none';draw();};}
+ else if(ty==='chk'){el=document.createElement('input');el.type='checkbox';el.checked=!!S[k];el.onchange=()=>{S[k]=el.checked?1:0;draw();};}
+ else{el=document.createElement('input');el.type='range';el.min=mi;el.max=ma;el.step=st;el.value=S[k];const o=document.createElement('output');o.textContent=S[k];el.oninput=()=>{S[k]=+el.value;o.textContent=el.value;draw();};lab.append(el,o);f.append(lab);continue;}
+ lab.append(el);f.append(lab);}
+ $('hex').value='#'+S.u.slice(0,6);$('hexw').style.display=S.c===8?'':'none';}
+$('hex').oninput=e=>{S.u=e.target.value.slice(1).toUpperCase()+'FF';draw();};
+$('imp').onclick=()=>{S=parse($('ic').value);ui();draw();};
+function cp(t,btn){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{const o=btn.textContent;btn.textContent=TX.copied;setTimeout(()=>btn.textContent=o,1200);}).catch(()=>{prompt('',t);});}
+$('cpy').onclick=e=>cp($('code').value,e.target);$('shr').onclick=e=>cp(location.href,e.target);
+document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{S=parse(b.dataset.code);ui();draw();window.scrollTo({top:0,behavior:'smooth'});});
+function cs(){const sz=+$('cs_s').value,th=+$('cs_t').value,gp=+$('cs_g').value,dt=$('cs_d').checked?1:0,ol=$('cs_o').checked?1:0;const c=col(S).slice(1);const r=parseInt(c.slice(0,2),16),gg=parseInt(c.slice(2,4),16),b=parseInt(c.slice(4,6),16);
+ $('cs_out').value=`cl_crosshairstyle 4; cl_crosshairsize ${sz}; cl_crosshairthickness ${th}; cl_crosshairgap ${gp}; cl_crosshairdot ${dt}; cl_crosshair_drawoutline ${ol}; cl_crosshair_outlinethickness 1; cl_crosshaircolor 5; cl_crosshaircolor_r ${r}; cl_crosshaircolor_g ${gg}; cl_crosshaircolor_b ${b}; cl_crosshairalpha 255; cl_crosshairusealpha 1`;}
+['cs_s','cs_t','cs_g','cs_d','cs_o'].forEach(i=>$(i).oninput=cs);$('cs_c').onclick=e=>cp($('cs_out').value,e.target);
+const h=location.hash.match(/v=([^&]+)/);if(h){try{S=parse(decodeURIComponent(h[1]));}catch(e){}}
+ui();draw();cs();
+</script></body></html>
