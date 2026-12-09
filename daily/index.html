@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Gamer Challenge – reaction time + clicks per second, new every day</title>
+<meta name="description" content="Free daily gamer challenge: 5 reaction tests with the same delays for everyone today, then a 5-second click speed test. Get your score, keep your streak and share your result card. No sign-up.">
+<link rel="canonical" href="https://novasgrowth2026.github.io/nova-tools/daily/">
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0d1117;color:#e6edf3}main{max-width:640px;margin:auto;padding:20px}a{color:#58a6ff}
+h1{font-size:26px;margin:6px 0}small,.muted{color:#8b949e}
+#pad{height:280px;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;font-weight:700;cursor:pointer;user-select:none;background:#1f6feb;touch-action:manipulation;padding:10px}
+.stat{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.stat>div{flex:1;min-width:120px;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:12px}
+.big{font-size:24px;font-weight:700;color:#58a6ff}button{background:#238636;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:16px;cursor:pointer;margin:6px 6px 0 0}
+#card{max-width:100%;border-radius:12px;margin-top:12px;display:none}
+</style></head><body><main>
+<p><small><a href="?lang=en">English</a> · <a href="?lang=es">Español</a> · <a href="?lang=pt">Português</a></small></p>
+<h1 id="h"></h1><p id="intro" class="muted"></p>
+<div id="pad"></div>
+<div class="stat"><div><small id="lr"></small><div class="big" id="vr">–</div></div><div><small id="lc"></small><div class="big" id="vc">–</div></div><div><small id="ls"></small><div class="big" id="vs">–</div></div></div>
+<div class="stat"><div><small id="lb"></small><div class="big" id="vb">–</div></div><div><small id="lk"></small><div class="big" id="vk">0</div></div></div>
+<div id="after" style="display:none"><button id="share"></button><button id="dl"></button></div>
+<canvas id="card" width="1080" height="1080"></canvas>
+<p class="muted" id="foot"></p>
+<p><small><a href="../reaction/">Reaction test</a> · <a href="../cps/">CPS test</a> · <a href="../sensitivity/">Sensitivity converter</a> · <a href="../crosshair/">Crosshair</a></small></p>
+</main><script>
+const T={en:{h:'Daily Gamer Challenge',intro:'Same challenge for everyone today: 5 reaction tests with today\'s fixed delays, then 5 seconds of clicking as fast as you can. One score per day, keep your streak.',start:'Tap to start today\'s challenge',wait:'Wait for green…',now:'TAP!',early:'Too early! Tap to retry this round',round:'Round',cps:'Now click as fast as you can for 5 seconds – tap to start',go:'Click! Click! Click!',done:'Done! Today\'s score',again:'Come back tomorrow for a new challenge',lr:'Avg reaction',lc:'Clicks / sec',ls:'Today\'s score',lb:'Best score',lk:'Day streak',share:'Copy result',dl:'Download card',copied:'Copied!',foot:'Score = 1000 − average reaction (ms) + 20 × CPS. Results stay on your device only.'},
+es:{h:'Reto diario gamer',intro:'El mismo reto para todos hoy: 5 pruebas de reacción con los tiempos fijos de hoy y luego 5 segundos haciendo clic lo más rápido posible. Una puntuación al día, mantén tu racha.',start:'Toca para empezar el reto de hoy',wait:'Espera el verde…',now:'¡TOCA!',early:'¡Demasiado pronto! Toca para repetir',round:'Ronda',cps:'Ahora haz clic lo más rápido posible 5 segundos – toca para empezar',go:'¡Clic! ¡Clic! ¡Clic!',done:'¡Hecho! Puntuación de hoy',again:'Vuelve mañana para un nuevo reto',lr:'Reacción media',lc:'Clics / seg',ls:'Puntuación hoy',lb:'Mejor puntuación',lk:'Racha de días',share:'Copiar resultado',dl:'Descargar tarjeta',copied:'¡Copiado!',foot:'Puntuación = 1000 − reacción media (ms) + 20 × CPS. Los resultados solo se guardan en tu dispositivo.'},
+pt:{h:'Desafio diário gamer',intro:'O mesmo desafio para todos hoje: 5 testes de reação com os tempos fixos de hoje e depois 5 segundos clicando o mais rápido possível. Uma pontuação por dia, mantenha sua sequência.',start:'Toque para começar o desafio de hoje',wait:'Espere o verde…',now:'TOQUE!',early:'Cedo demais! Toque para repetir',round:'Rodada',cps:'Agora clique o mais rápido possível por 5 segundos – toque para começar',go:'Clique! Clique! Clique!',done:'Pronto! Pontuação de hoje',again:'Volte amanhã para um novo desafio',lr:'Reação média',lc:'Cliques / seg',ls:'Pontuação hoje',lb:'Melhor pontuação',lk:'Dias seguidos',share:'Copiar resultado',dl:'Baixar cartão',copied:'Copiado!',foot:'Pontuação = 1000 − reação média (ms) + 20 × CPS. Os resultados ficam só no seu dispositivo.'}};
+const qs=new URLSearchParams(location.search);let lg=qs.get('lang')||(navigator.language||'en').slice(0,2);if(!T[lg])lg='en';const t=T[lg];document.documentElement.lang=lg;
+for(const k of['h','intro','lr','lc','ls','lb','lk','foot'])document.getElementById(k).textContent=t[k];
+document.getElementById('share').textContent=t.share;document.getElementById('dl').textContent=t.dl;
+const day=new Date().toISOString().slice(0,10);
+function rng(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+const r=rng(day),delays=[0,1,2,3,4].map(()=>1200+Math.floor(r()*2800));
+const S={get:k=>{try{return JSON.parse(localStorage.getItem('novaDaily_'+k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('novaDaily_'+k,JSON.stringify(v))}catch(e){}}};
+const pad=document.getElementById('pad'),$=id=>document.getElementById(id);
+let st='idle',i=0,times=[],t0=0,tm=null,clicks=0;
+function showStats(){const b=S.get('best');$('vb').textContent=b?b:'–';$('vk').textContent=S.get('streak')||0}
+showStats();
+const today=S.get('day_'+day);
+if(today){st='done';show(today)}else{pad.textContent=t.start}
+function round(){st='wait';pad.style.background='#9e6a03';pad.textContent=t.round+' '+(i+1)+'/5 – '+t.wait;tm=setTimeout(()=>{st='go';pad.style.background='#238636';pad.textContent=t.now;t0=performance.now()},delays[i])}
+function show(res){$('vr').textContent=res.avg+' ms';$('vc').textContent=res.cps;$('vs').textContent=res.score;pad.style.background='#30363d';pad.textContent=t.done+': '+res.score+' – '+t.again;$('after').style.display='block';draw(res);showStats()}
+function finish(){const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length),cps=+(clicks/5).toFixed(1),score=Math.max(0,Math.round(1000-avg+20*cps));const res={avg,cps,score};S.set('day_'+day,res);
+const best=S.get('best')||0;if(score>best)S.set('best',score);
+const last=S.get('last'),y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.set('streak',last===y?(S.get('streak')||0)+1:(last===day?S.get('streak'):1));S.set('last',day);st='done';show(res)}
+pad.addEventListener('pointerdown',()=>{
+ if(st==='idle'){i=0;times=[];round()}
+ else if(st==='wait'){clearTimeout(tm);st='early';pad.style.background='#da3633';pad.textContent=t.early}
+ else if(st==='early'){round()}
+ else if(st==='go'){times.push(Math.round(performance.now()-t0));i++;if(i<5)round();else{st='cpsready';pad.style.background='#1f6feb';pad.textContent=t.cps}}
+ else if(st==='cpsready'){st='cps';clicks=1;pad.style.background='#8957e5';pad.textContent=t.go;setTimeout(()=>{st='calc';finish()},5000)}
+ else if(st==='cps'){clicks++}
+});
+function draw(res){const c=$('card'),x=c.getContext('2d');c.style.display='block';const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,'#0d1117');g.addColorStop(1,'#1f2a44');x.fillStyle=g;x.fillRect(0,0,1080,1080);
+x.fillStyle='#58a6ff';x.font='bold 64px system-ui';x.fillText(t.h,80,160);x.fillStyle='#8b949e';x.font='40px system-ui';x.fillText(day,80,230);
+x.fillStyle='#e6edf3';x.font='bold 200px system-ui';x.fillText(res.score,80,520);x.font='44px system-ui';x.fillStyle='#8b949e';x.fillText(t.ls,80,590);
+x.fillStyle='#e6edf3';x.font='bold 56px system-ui';x.fillText(t.lr+': '+res.avg+' ms',80,740);x.fillText(t.lc+': '+res.cps,80,830);x.fillText(t.lk+': '+(S.get('streak')||1),80,920);
+x.fillStyle='#58a6ff';x.font='36px system-ui';x.fillText('novasgrowth2026.github.io/nova-tools/daily',80,1010)}
+$('share').onclick=()=>{const res=S.get('day_'+day);const txt=`${t.h} ${day}: ${res.score} (${res.avg} ms, ${res.cps} CPS) – https://novasgrowth2026.github.io/nova-tools/daily/`;navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('share').textContent=t.copied})};
+$('dl').onclick=()=>{const a=document.createElement('a');a.download='nova-daily-'+day+'.png';a.href=$('card').toDataURL('image/png');a.click()};
+</script></body></html>
