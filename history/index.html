@@ -72,7 +72,7 @@ figure{margin:0}figcaption{font-size:12px;color:var(--muted);margin-top:6px}
   <div class="offer">
     <h2>Ready to uncover more secrets?</h2>
     <p>Explore the darker side of Ancient Rome. <strong>Dark Secrets of Ancient Rome</strong> tells six true stories of prophecy, power and murder, from a Vestal Virgin buried alive to the Vindolanda letters, each checked against the ancient sources. 18-page PDF.</p>
-        <a class="btn" href="https://payhip.com/b/5yR4G?utm_source=landing&amp;utm_medium=web&amp;utm_campaign=free_guide">Discover Dark Secrets of Ancient Rome – $4.99</a>
+        <a class="btn" id="offer" href="https://payhip.com/b/5yR4G?utm_source=landing&amp;utm_medium=web&amp;utm_campaign=free_guide">Discover Dark Secrets of Ancient Rome – $4.99</a>
     <div class="note" style="color:#ddd">Secure checkout via Payhip. Instant PDF download.</div>
   </div>
 </section>
@@ -81,5 +81,16 @@ figure{margin:0}figcaption{font-size:12px;color:var(--muted);margin-top:6px}
 footer{border-top:1px solid #2c251c;padding:22px 0 40px;font-size:13px;color:var(--muted)}
 </style>
 <footer class="wrap"><p><a href="https://www.youtube.com/@novasgrowth">Watch our free history documentaries on YouTube</a></p>© 2026 Nova Growth. Original text; images public domain or Creative Commons as credited: Altes Museum bust (José Luiz, public domain), Taposiris Magna (Koantao, CC BY-SA 3.0). This page uses no cookies and no tracking.</footer>
+<script>
+(() => {
+  const button = document.getElementById('offer');
+  const code = new URLSearchParams(location.search).get('utm_content');
+  if (!button || !/^[a-z0-9_]{2,24}$/.test(code || '')) return;
+  const target = new URL(button.href);
+  if (target.origin !== 'https://payhip.com' || target.pathname !== '/b/5yR4G') return;
+  target.searchParams.set('utm_content', code);
+  button.href = target.href;
+})();
+</script>
 </body>
 </html>
